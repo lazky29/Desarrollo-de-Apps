@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>ingrese numero 1</h2>
+    <input type="text" id="numero1">
+
+    <h2>ingrese numero 2</h2>
+    <input type="text" id="numero2">
+
+    <button>sumar</button>
+
+    <p>resultado <span id="resultado"></span></p>
+
+    <script>
+        document.querySelector("button").addEventListener("click", function(){
+            var numero1 = document.querySelector("#numero1").value;
+            var numero2 = document.querySelector("#numero2").value;
+            var resultado = parseInt(numero1) + parseInt(numero2);
+            document.querySelector("#resultado").innerHTML = resultado  ;
+        })
+    </script>
+
+</body>
+</html>

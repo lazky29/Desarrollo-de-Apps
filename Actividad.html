@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista TODO - Simple</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #lista-tareas {
+            margin-top: 30px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: white;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 17px;
+        }
+        .vacia {
+            color: #777;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>  
+
+    <h1>Mi Lista de Tareas (con funcion TODO)</h1>
+
+    <div>
+        <input type="text" id="nueva-tarea" placeholder="Escribe una actividad...">
+        <button onclick="agregarTarea()">Agregar</button>
+    </div>
+
+    <div id="lista-tareas">
+        <p class="vacia">Aún no hay tareas agregadas PERESOZO...!!!</p>
+        <ul id="lista"></ul>
+    </div>
+
+    <script>
+        // Array donde guardamos las tareas
+        let tareas = [];
+
+        function agregarTarea() {
+            // Obtenemos el input
+            const input = document.getElementById("nueva-tarea");
+            const texto = input.value.trim();
+
+            // Solo agregamos si hay algo escrito
+            if (texto === "") {
+                alert("Por favor escribe una tarea");
+                return;
+            }
+
+            // Agregamos al array
+            tareas.push(texto);
+
+            // Limpiamos el input
+            input.value = "";
+            input.focus();
+
+            // Actualizamos la lista en pantalla
+            mostrarTareas();
+        }
+
+        function mostrarTareas() {
+            const lista = document.getElementById("lista");
+            const contenedor = document.getElementById("lista-tareas");
+
+            // Limpiamos la lista anterior
+            lista.innerHTML = "";
+
+            if (tareas.length === 0) {
+                contenedor.querySelector("p").style.display = "block";
+            } else {
+                contenedor.querySelector("p").style.display = "none";
+
+                // Creamos un <li> por cada tarea
+                tareas.forEach((tarea, indice) => {
+                    const li = document.createElement("li");
+                    li.textContent = `${indice + 1}. ${tarea}`;
+                    lista.appendChild(li);
+                });
+            }
+        }
+
+        // Permitir agregar con la tecla Enter
+        document.getElementById("nueva-tarea").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                agregarTarea();
+            }
+        });
+    </script>
+
+</body>
+</html>
